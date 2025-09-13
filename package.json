@@ -1,0 +1,33 @@
+{
+  "name": "@yuxilabs/storymode-compiler",
+  "version": "0.1.0",
+  "description": "Compiler layer for StoryMode AST -> IR",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/exportsIndex.js",
+  "types": "dist/exportsIndex.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/exportsIndex.d.ts",
+      "default": "./dist/exportsIndex.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -w -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "files": ["dist"],
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@yuxilabs/storymode-core": "^0.2.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "vitest": "^1.6.0",
+    "@types/node": "^20.14.9",
+    "eslint": "^8.57.0"
+  }
+}

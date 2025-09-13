@@ -1,0 +1,3 @@
+export const UNEXPECTED_AST_KIND = 'UNEXPECTED_AST_KIND';
+export const MISSING_STORY_ID = 'MISSING_STORY_ID';
+export const DUP_SCENE_ID = 'DUP_SCENE_ID';
