@@ -16,11 +16,6 @@ Turns parsed StoryMode ASTs from `@yuxilabs/storymode-core` (`StoryFile`, `Narra
 * JSON Schema export for the IR (`IR_SCHEMA`)
 * Parse+compile convenience helpers
 
-## Non‑Goals (Handled Elsewhere / Future Packages)
-* Deep semantic validation across files
-* Runtime code emission
-* CLI orchestration (planned future package)
-* Optimization passes / incremental graph builds (future)
 
 ## Install
 ```bash
@@ -139,12 +134,6 @@ While in 0.x, pin exact minor versions for deterministic behavior:
 ```json
 "@yuxilabs/storymode-compiler": "0.1.0"
 ```
-
-## Contributing / Future Ideas
-* Incremental diff / dirty scene recompilation
-* CLI (`storymode compile`)
-* Semantic validation plugin layer
-* Multi-file project graph IR
 
 ## License
 MIT
