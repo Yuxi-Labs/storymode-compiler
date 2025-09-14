@@ -4,3 +4,7 @@ export * from './types/ir';
 export * from './types/result';
 export * from './diagnostics/codes';
 export const STORYMODE_COMPILER_VERSION = '0.1.0';
+export { parseAndCompileStory } from './helpers/parseAndCompile';
+export { parseAndCompileNarrative } from './helpers/parseAndCompile';
+export { IR_SCHEMA } from './schema/irSchemaExport';
+export { validateNarrativeIR } from './ir/validate';
