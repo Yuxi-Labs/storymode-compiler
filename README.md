@@ -1,5 +1,14 @@
 # StoryMode Compiler
 
+<p>
+  <img src="https://img.shields.io/github/v/release/Yuxi-Labs/storymode-compiler?include_prereleases&sort=semver" alt="Latest Release" />
+  <img src="https://img.shields.io/github/issues/Yuxi-Labs/storymode-compiler" alt="Open Issues" />
+  <img src="https://img.shields.io/github/issues-pr/Yuxi-Labs/storymode-compiler" alt="Pull Requests" />
+  <img src="https://img.shields.io/github/last-commit/Yuxi-Labs/storymode-compiler" alt="Last Commit" />
+  <img src="https://img.shields.io/github/contributors/Yuxi-Labs/storymode-compiler" alt="Contributors" />
+  <img src="https://img.shields.io/badge/License-MIT-orange.svg" alt="License: MIT" />
+</p>
+
 Compiler layer for StoryMode AST → IR.
 
 > Status: Stable – Backwards compatibility for public APIs and IR shape will be maintained with semantic versioning going forward. (Current Version: 0.3.0)
