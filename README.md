@@ -151,4 +151,6 @@ While in 0.x, pin exact minor versions for deterministic behavior:
 ```
 
 ## License
-MIT
+Licensed under the MIT License – see [LICENSE](./LICENSE) for full text.
+
+Copyright (c) 2025 William Sawyerr
