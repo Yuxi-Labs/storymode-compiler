@@ -1,8 +1,9 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-  "module": "ES2022",
-  "moduleResolution": "Node",
+  "module": "NodeNext",
+  "moduleResolution": "NodeNext",
+  // Using NodeNext enforces proper ESM extension hygiene; source imports now include .js
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "declaration": true,

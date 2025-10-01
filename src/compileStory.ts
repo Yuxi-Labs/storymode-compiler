@@ -1,7 +1,8 @@
-import { StoryFile, Diagnostic, DiagnosticSeverity, STORYMODE_CORE_VERSION } from '@yuxilabs/storymode-core';
-import { StoryIR, NodeSourceMap } from './types/ir';
-import { CompileResult, CompileOptions } from './types/result';
-import { UNEXPECTED_AST_KIND, MISSING_STORY_ID, METADATA_VALUE_COLLAPSED, METADATA_KEY_NORMALIZED } from './diagnostics/codes';
+import { STORYMODE_CORE_VERSION, StoryFile, Diagnostic, DiagnosticSeverity } from '@yuxilabs/storymode-core';
+import { StoryIR, NodeSourceMap } from './types/ir.js';
+import { CompileResult, CompileOptions } from './types/result.js';
+import { UNEXPECTED_AST_KIND, MISSING_STORY_ID, METADATA_VALUE_COLLAPSED, METADATA_KEY_NORMALIZED } from './diagnostics/codes.js';
+import { t, resolveLocale } from './i18n/messages.js';
 
 interface BuildContext {
   diagnostics: Diagnostic[];
@@ -32,6 +33,7 @@ function normalizeMetadataRecord(
   const strategy = ctx.options.normalizeMetadata ?? 'none';
   const joinDelim = ctx.options.joinDelimiter ?? ',';
   const out: Record<string, string> = {};
+  const locale = resolveLocale(ctx.options);
   for (const rawKey of Object.keys(metadata)) {
     const value = metadata[rawKey];
     let key = rawKey;
@@ -39,7 +41,7 @@ function normalizeMetadataRecord(
     if (key !== rawKey) {
       ctx.push({
         code: METADATA_KEY_NORMALIZED,
-        message: `Metadata key normalized: ${rawKey} -> ${key}`,
+        message: t(METADATA_KEY_NORMALIZED, locale, { from: rawKey, to: key }),
         severity: 'info',
         range: metadataRangeFallback()
       });
@@ -48,21 +50,21 @@ function normalizeMetadataRecord(
       switch (strategy) {
         case 'first':
           out[key] = value[0] ?? '';
-          ctx.push(infoDiag(METADATA_VALUE_COLLAPSED, `Metadata array collapsed via 'first': ${key}`));
+          ctx.push(infoDiag(METADATA_VALUE_COLLAPSED, t(METADATA_VALUE_COLLAPSED, locale, { strategy: 'first', key })));
           break;
         case 'last':
           out[key] = value[value.length - 1] ?? '';
-          ctx.push(infoDiag(METADATA_VALUE_COLLAPSED, `Metadata array collapsed via 'last': ${key}`));
+          ctx.push(infoDiag(METADATA_VALUE_COLLAPSED, t(METADATA_VALUE_COLLAPSED, locale, { strategy: 'last', key })));
           break;
         case 'join':
           out[key] = value.join(joinDelim);
-          ctx.push(infoDiag(METADATA_VALUE_COLLAPSED, `Metadata array joined (${joinDelim}) for key: ${key}`));
+          ctx.push(infoDiag(METADATA_VALUE_COLLAPSED, t(METADATA_VALUE_COLLAPSED, locale, { strategy: 'join', key, delimiter: joinDelim })));
           break;
         case 'none':
         default:
           // Can't assign array to Record<string,string>; choose first but warn.
           out[key] = value[0] ?? '';
-          ctx.push(infoDiag(METADATA_VALUE_COLLAPSED, `Array truncated to first element (strategy 'none') for key: ${key}`));
+          ctx.push(infoDiag(METADATA_VALUE_COLLAPSED, t(METADATA_VALUE_COLLAPSED, locale, { strategy: 'none', key })));
       }
     } else {
       out[key] = value;
@@ -88,10 +90,12 @@ export function compileStory(ast: StoryFile, options?: CompileOptions): CompileR
   const start = performance.now();
   const ctx = createContext(options);
 
+  const locale = resolveLocale(options);
+
   if (ast.kind !== 'StoryFile') {
     ctx.push({
       code: UNEXPECTED_AST_KIND,
-      message: `Expected StoryFile AST, received kind=${(ast as any).kind}`,
+      message: t(UNEXPECTED_AST_KIND, locale, { expected: 'StoryFile', actual: (ast as any).kind }),
       severity: 'error',
       range: ast.range
     });
@@ -101,7 +105,7 @@ export function compileStory(ast: StoryFile, options?: CompileOptions): CompileR
   if ((options?.strictIds ?? true) && (!ast.id || ast.id.trim() === '')) {
     ctx.push({
       code: MISSING_STORY_ID,
-      message: 'Story id is missing or empty during transform.',
+      message: t(MISSING_STORY_ID, locale),
       severity: 'error',
       range: ast.range
     });

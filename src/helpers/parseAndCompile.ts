@@ -1,8 +1,8 @@
 import { parseStory, parseNarrative, StoryFile, NarrativeFile } from '@yuxilabs/storymode-core';
-import { compileStory } from '../compileStory';
-import { compileNarrative } from '../compileNarrative';
-import { CompileOptions, CompileResult } from '../types/result';
-import { StoryIR, NarrativeIR } from '../types/ir';
+import { compileStory } from '../compileStory.js';
+import { compileNarrative } from '../compileNarrative.js';
+import { CompileOptions, CompileResult } from '../types/result.js';
+import { StoryIR, NarrativeIR } from '../types/ir.js';
 
 export function parseAndCompileStory(source: string, options?: CompileOptions): { parseDiagnostics: any[]; compile: CompileResult<StoryIR> } {
   const parse = parseStory(source);

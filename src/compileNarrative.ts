@@ -1,7 +1,8 @@
-import { NarrativeFile, Diagnostic, STORYMODE_CORE_VERSION } from '@yuxilabs/storymode-core';
-import { NarrativeIR, NodeSourceMap } from './types/ir';
-import { CompileResult, CompileOptions } from './types/result';
-import { UNEXPECTED_AST_KIND, MISSING_NARRATIVE_ID, DUP_SCENE_ID, EMPTY_SCENE_ID, NARRATIVE_NO_SCENES } from './diagnostics/codes';
+import { STORYMODE_CORE_VERSION, NarrativeFile, Diagnostic } from '@yuxilabs/storymode-core';
+import { NarrativeIR, NodeSourceMap } from './types/ir.js';
+import { CompileResult, CompileOptions } from './types/result.js';
+import { UNEXPECTED_AST_KIND, MISSING_NARRATIVE_ID, DUP_SCENE_ID, EMPTY_SCENE_ID, NARRATIVE_NO_SCENES } from './diagnostics/codes.js';
+import { t, resolveLocale } from './i18n/messages.js';
 
 export function compileNarrative(ast: NarrativeFile, options?: CompileOptions): CompileResult<NarrativeIR> {
   if (options?.cache?.narrative && options.cache.narrative.has(ast as any)) {
@@ -17,10 +18,12 @@ export function compileNarrative(ast: NarrativeFile, options?: CompileOptions): 
     options?.onDiagnostic?.(d);
   };
 
+  const locale = resolveLocale(options);
+
   if (ast.kind !== 'NarrativeFile') {
     push({
       code: UNEXPECTED_AST_KIND,
-      message: `Expected NarrativeFile AST, received kind=${(ast as any).kind}`,
+      message: t(UNEXPECTED_AST_KIND, locale, { expected: 'NarrativeFile', actual: (ast as any).kind }),
       severity: 'error',
       range: ast.range
     });
@@ -30,7 +33,7 @@ export function compileNarrative(ast: NarrativeFile, options?: CompileOptions): 
   if ((options?.strictIds ?? true) && (!ast.id || ast.id.trim() === '')) {
     push({
       code: MISSING_NARRATIVE_ID,
-      message: 'Narrative id is missing or empty during transform.',
+      message: t(MISSING_NARRATIVE_ID, locale),
       severity: 'error',
       range: ast.range
     });
@@ -47,17 +50,17 @@ export function compileNarrative(ast: NarrativeFile, options?: CompileOptions): 
   if (ast.scenes.length === 0) {
     push({
       code: NARRATIVE_NO_SCENES,
-      message: 'Narrative contains no scenes.',
+      message: t(NARRATIVE_NO_SCENES, locale),
       severity: 'warning',
       range: ast.range
     });
   }
 
-  const scenes = ast.scenes.map((scene, index) => {
+  const scenes = ast.scenes.map((scene: any, index: number) => {
     if (!scene.id || scene.id.trim() === '') {
       push({
         code: EMPTY_SCENE_ID,
-        message: `Scene at index ${index} has empty id`,
+        message: t(EMPTY_SCENE_ID, locale, { index }),
         severity: 'error',
         range: scene.range
       });
@@ -74,7 +77,7 @@ export function compileNarrative(ast: NarrativeFile, options?: CompileOptions): 
     if (count > 1) {
       push({
         code: DUP_SCENE_ID,
-        message: `Scene id '${id}' appears ${count} times`,
+        message: t(DUP_SCENE_ID, locale, { id, count }),
         severity: 'error',
         range: ast.range
       });

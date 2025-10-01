@@ -21,6 +21,7 @@ export interface CompileOptions {
   onDiagnostic?: (d: Diagnostic) => void; // callback streaming diagnostics
   strictIds?: boolean; // if true, treat missing/empty ids as fatal (ir becomes null)
   severityOverrides?: Record<string, 'error' | 'warning' | 'info'>; // adjust severity per diagnostic code
+  locale?: 'en' | 'zh'; // language for diagnostic messages (default 'en')
   hooks?: {
     beforeStory?(ast: any, options: CompileOptions): void;
     afterStory?(result: CompileResult<any>, options: CompileOptions): void;

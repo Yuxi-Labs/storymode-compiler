@@ -1,6 +1,6 @@
 {
   "name": "@yuxilabs/storymode-compiler",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Compiler layer for StoryMode AST -> IR",
   "license": "MIT",
   "type": "module",
@@ -24,7 +24,7 @@
   "files": ["dist"],
   "engines": { "node": ">=18" },
   "dependencies": {
-    "@yuxilabs/storymode-core": "^0.2.1"
+    "@yuxilabs/storymode-core": "^0.3.0"
   },
   "devDependencies": {
     "typescript": "^5.5.4",

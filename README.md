@@ -2,7 +2,7 @@
 
 Compiler layer for StoryMode AST → IR.
 
-> Status: Experimental (0.x) – IR shape and diagnostic behavior may evolve between minor versions.
+> Status: Stable – Backwards compatibility for public APIs and IR shape will be maintained with semantic versioning going forward. (Current Version: 0.3.0)
 
 ## What It Does
 Turns parsed StoryMode ASTs from `@yuxilabs/storymode-core` (`StoryFile`, `NarrativeFile`) into lightweight, analysis‑friendly IR objects with:
@@ -61,6 +61,7 @@ interface CompileResult<T> { ir: T | null; diagnostics: Diagnostic[]; stats: Com
 	onDiagnostic?: (d: Diagnostic) => void; // streaming callback
 	strictIds?: boolean;                 // default: true – empty/dup fatal => ir null
 	severityOverrides?: Record<string,'error'|'warning'|'info'>; // adjust severities
+	locale?: 'en' | 'zh';                // diagnostic language (default 'en')
 	hooks?: {
 		beforeStory?(ast, options): void;
 		afterStory?(result, options): void;
@@ -97,6 +98,20 @@ Compiler-specific codes:
 
 Use `severityOverrides` to tune impact (e.g., downgrade `DUP_SCENE_ID` to a warning for exploratory builds).
 
+### Internationalization (English & Chinese)
+Diagnostics now support bilingual output. Pass a `locale` in `CompileOptions` (default `'en'`).
+
+```ts
+compileStory(ast, { locale: 'zh' }); // 所有编译诊断消息将显示为中文
+compileNarrative(ast, { locale: 'en' });
+
+import { compilerTranslate, compilerResolveLocale } from '@yuxilabs/storymode-compiler';
+// You can also manually translate codes:
+const msg = compilerTranslate('MISSING_STORY_ID', 'zh');
+```
+
+If a diagnostic code lacks a translation it falls back to the code string.
+
 ## Caching
 ```ts
 import { createCompilerCache, compileStory } from '@yuxilabs/storymode-compiler';
@@ -132,7 +147,7 @@ if (!result.ir) {
 ## Versioning Guidance
 While in 0.x, pin exact minor versions for deterministic behavior:
 ```json
-"@yuxilabs/storymode-compiler": "0.1.0"
+"@yuxilabs/storymode-compiler": "0.3.0"
 ```
 
 ## License
